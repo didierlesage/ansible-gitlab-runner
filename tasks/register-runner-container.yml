@@ -23,6 +23,9 @@
       {% for env_var in gitlab_runner.env_vars | default([]) %}
       --env '{{ env_var }}'
       {% endfor %}
+      {% if gitlab_runner.pre_build_script is defined %}
+      --pre-build-script {{ gitlab_runner.pre_build_script | quote }}
+      {% endif %}
       --docker-image '{{ gitlab_runner.docker_image | default("alpine") }}'
       {% if gitlab_runner.docker_privileged | default(false) %}
       --docker-privileged

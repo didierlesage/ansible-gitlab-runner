@@ -184,6 +184,10 @@ gitlab_runner_runners:
     # post_get_sources_script:
     #
     # Sets the pre_build_script. The default is not set.
+    # Supported in all gitlab_runner_config_update_mode values. With by_registering,
+    # it is passed to "gitlab-runner register --pre-build-script" (Linux/macOS and
+    # container installs; not yet implemented for Windows). The script is written
+    # as-is to config.toml, so $VARIABLES are resolved at job time, not at deploy time.
     # pre_build_script:
     #
     # Sets the post_build_script. The default is not set.
