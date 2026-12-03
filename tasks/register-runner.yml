@@ -166,7 +166,7 @@
       --builds-dir '{{ gitlab_runner.builds_dir }}'
       {% endif %}
       {% if gitlab_runner.custom_build_dir_enabled | default(false) %}
-      --custom_build_dir-enabled
+      --custom_build_dir-enabled {{ gitlab_runner.custom_build_dir_enabled }}
       {% endif %}
       {% if gitlab_runner.cache_dir | default(false) %}
       --cache-dir '{{ gitlab_runner.cache_dir }}'
@@ -192,6 +192,9 @@
       {% if gitlab_runner.custom_cleanup_args is defined %}
       --custom-cleanup-args '{{ gitlab_runner.custom_cleanup_args }}'
       {% endif %}
+      {% for feature_flags in gitlab_runner.feature_flags | default([]) %}
+      --feature-flags '{{ feature_flags }}'
+      {% endfor %}
       {% if gitlab_runner.extra_registration_option is defined %}
       {{ gitlab_runner.extra_registration_option }}
       {% endif %} 
